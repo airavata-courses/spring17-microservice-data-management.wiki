@@ -12,10 +12,11 @@ The whole purpose of the micro-service architecture is separation of concerns an
 * Can we maintain such data is shared database?
 
 ## Possible Challenges   
-All the problems stated above can be addressed by maintaining everything in one database. But certainly it is not a good idea considering maintainability and portability of a database and a micro-service as well. Micro-service should be responsible to maintain only required data. But as we think through, it would lead to data sharing problem. If one micro-service requires data created by other, it would need to make either direct remote database call or CPI call to a micro-service who owns that data. But again here micro-service is depending on other services for its own existence, if any of these is not available micro-service would fail to process request just because of external dependencies.  
+All the problems stated above can be addressed by maintaining everything in one database. But certainly it is not a good idea considering maintainability and portability of both database and micro-service. Micro-service should be responsible to maintain only required data. But as we think through, it would lead to a data sharing problem. If one micro-service requires data created by other, it would need to make either direct remote database call or CPI call to a micro-service who owns that data. But again here micro-service is depending on other services for its own existence, if any of these is not available micro-service would fail to process request.
 
-## Potential Solutions   
-* 2-Phase commits (reference)  
-* Event driven (reference)
-Each has its own pros and cons, one need to take wise decision based on business need and considering different aspects of [CAP(https://en.wikipedia.org/wiki/CAP_theorem)]
+## Potential Solutions 
+There are a few different ways to keep a service’s persistent data private and yet support sharing.
+* 2-Phase commits 
+* Event driven data replication [reference](http://microservices.io/patterns/data/event-driven-architecture.html)   
+Each has its own pros and cons, one need to take wise decision based on business need and considering different aspects of [CAP](https://en.wikipedia.org/wiki/CAP_theorem).
 
