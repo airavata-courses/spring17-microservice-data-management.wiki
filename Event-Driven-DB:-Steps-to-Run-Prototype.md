@@ -45,7 +45,7 @@ public static final String AMQP_URI = "amqp://{username}:{password}@{hostname}:{
 ## Steps to run
 * Clone the ```event-driven``` branch of this repository.
 ```
-$ git clone git@github.com:airavata-courses/spring17-microservice-data-management.git
+$ git clone -b event-driven git@github.com:airavata-courses/spring17-microservice-data-management.git
 ```
 
 * Start the Customer and Order thrift server(s)
