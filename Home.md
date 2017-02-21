@@ -6,7 +6,7 @@ The goal of this project is to explore possible ways to manage data across micro
 
 The whole purpose of the micro-service architecture is separation of concerns and independence. The key here is to make your service independent of surrounding but,  
 * How?
-* Can micro-service has its private database?
+* Can micro-service have its private database?
 * If so, what if micro-services working together need to share data?
 * Is it a good idea to allow micro-service query data from other than its private database?
 * Can we maintain such data is shared database?
