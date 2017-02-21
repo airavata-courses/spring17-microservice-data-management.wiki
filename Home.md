@@ -17,6 +17,7 @@ All the problems stated above can be addressed by maintaining everything in one 
 ## Potential Solutions 
 There are a few different ways to keep a service’s persistent data private and yet support sharing.
 * 2-Phase commits 
-* Event driven data replication [reference](http://microservices.io/patterns/data/event-driven-architecture.html)   
+* Event driven data replication: [Reference](https://github.com/airavata-courses/spring17-microservice-data-management/wiki/An-Event-Driven-Architecture-Explained).
+
 Each has its own pros and cons, one need to take wise decision based on business need and considering different aspects of [CAP](https://en.wikipedia.org/wiki/CAP_theorem).
 
