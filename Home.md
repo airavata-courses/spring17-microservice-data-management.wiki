@@ -9,7 +9,7 @@ The whole purpose of the micro-service architecture is separation of concerns an
 * Can micro-service have its private database?
 * If so, what if micro-services working together need to share data?
 * Is it a good idea to allow micro-service query data from other than its private database?
-* Can we maintain such data is shared database?
+* Can we maintain such data in shared database?
 
 ## Possible Challenges   
 All the problems stated above can be addressed by maintaining everything in one database. But certainly it is not a good idea considering maintainability and portability of both database and micro-service. Micro-service should be responsible to maintain only required data. But as we think through, it would lead to a data sharing problem. If one micro-service requires data created by other, it would need to make either direct remote database call or CPI call to a micro-service who owns that data. But again here micro-service is depending on other services for its own existence, if any of these is not available micro-service would fail to process request.
