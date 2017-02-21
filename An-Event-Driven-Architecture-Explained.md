@@ -20,6 +20,9 @@ Taking the figure above as reference, a simple db replication scenario would be 
 
 The functionality is similar for the ```createOrder``` call made to the OrderService.
 
+## Functional Prototype
+Please visit this wiki page for more details : [LINK](https://github.com/airavata-courses/spring17-microservice-data-management/wiki/Event-Driven-DB:-Steps-to-Run-Prototype)
+
 ## Conclusion
 It is early to conclude which solution is the best, because of two reasons:
 * We have just evaluated the event-driven approach, and not the 2-phase commit.
