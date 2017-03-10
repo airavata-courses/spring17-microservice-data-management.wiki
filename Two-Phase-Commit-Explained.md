@@ -1,8 +1,12 @@
 ## Architecture:
 Consider the same architecture as that of the Event-driven approach. We have an Order Service and a Customer Service with their respective databases. But instead of the Message Broker to communicate the events between the two services, we will talk about the Two-phase commit approach.
 
+***
+
 ## Mechanism:
 ![two-phase-commit](http://www.yusufaytas.com/wp-content/uploads/2012/10/2PhaseCommit.png)
+
+***
 
 ## Two-phase commit explained:
 Any transaction made has to go through a transaction manager. This manager ensures that a transaction occurs across all the services (resources). As the name suggests, there are two phases in this mechanism - Commit Request Phase and Commit Phase.
@@ -11,9 +15,11 @@ Any transaction made has to go through a transaction manager. This manager ensur
 
 2. Commit phase (also knows as completion phase): There can be two conditions here. Either the manager received _yes_ from all the services or at least one of the services voted _no_. 
 
-* Manager received _yes_ from all services: The manager sends a commit message to all the services asking them to commit the transaction. After the commit, the services send an acknowledgement to the manager after which the transaction is complete.
+  * Manager received _yes_ from all services: The manager sends a commit message to all the services asking them to commit the transaction. After the commit, the services send an acknowledgement to the manager after which the transaction is complete.
 
-* Manager received _no_ from one or more of the services: The manager sends a rollback message to all the services asking them to rollback to the state before the actions from the previous phase. After the rollback, the services send an acknowledgement to the manager after which the transaction is undone.
+  * Manager received _no_ from one or more of the services: The manager sends a rollback message to all the services asking them to rollback to the state before the actions from the previous phase. After the rollback, the services send an acknowledgement to the manager after which the transaction is undone.
+
+***
 
 ## Disadvantages:
 - The transaction manager is a single point of failure. If it fails, then the services will never be able to resolve their transactions.
