@@ -25,3 +25,8 @@ Any transaction made has to go through a transaction manager. This manager ensur
 - The transaction manager is a single point of failure. If it fails, then the services will never be able to resolve their transactions.
 - This protocol is a blocking protocol. The manager will block till it receives the messages from the services which would imply that the locks and resources held by it will not be released till it receives a reply.
 - If any of the services vetoes the commit, then all the services are asked to perform a rollback on their databases. This ensures consistency among partitions. But being a blocking protocol, this mechanism does not ensure good availability. 
+
+***
+
+## CAP Theorem:
+We know that web services cannot ensure - _consistency_, _availability_ and _partition tolerance_. They can, at most, support only two out of the three. ACID, as we know, provides consistency for partitioned databases. If we have to achieve availability instead, we can think of BASE (basically available, soft state, eventually consistent). This basically argues that it is better to have availability along with eventual consistency rather than compromising on availability on the whole. As previously discussed, we can implement a message driven architecture to fulfill this purpose.
