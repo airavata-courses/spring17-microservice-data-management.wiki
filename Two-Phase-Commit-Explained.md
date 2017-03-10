@@ -10,8 +10,8 @@ Any transaction made has to go through a transaction manager. This manager ensur
 1. Commit request phase (also known as voting phase): The manager sends a _query to commit_ message to all the services. The manager then waits for all the services to vote yes or no. Each of the services will perform the transaction up to the point where they would have to commit. The services reply with _yes_ or an agreement if all they are prepared or _no_ if even if one of the services is not prepared.
 
 2. Commit phase (also knows as completion phase): There can be two conditions here. Either the manager received _yes_ from all the services or at least one of the services voted _no_. 
-- Manager received _yes_ from all services: The manager sends a commit message to all the services asking them to commit the transaction. After the commit, the services send an acknowledgement to the manager after which the transaction is complete.
-- Manager received _no_ from one or more of the services: The manager sends a rollback message to all the services asking them to rollback to the state before the actions from the previous phase. After the rollback, the services send an acknowledgement to the manager after which the transaction is undone.
+* Manager received _yes_ from all services: The manager sends a commit message to all the services asking them to commit the transaction. After the commit, the services send an acknowledgement to the manager after which the transaction is complete.
+* Manager received _no_ from one or more of the services: The manager sends a rollback message to all the services asking them to rollback to the state before the actions from the previous phase. After the rollback, the services send an acknowledgement to the manager after which the transaction is undone.
 
 ## Disadvantages:
 - The transaction manager is a single point of failure. If it fails, then the services will never be able to resolve their transactions.
