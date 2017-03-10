@@ -21,6 +21,12 @@ Any transaction made has to go through a transaction manager. This manager ensur
 
 ***
 
+## Advantages:
+- In an environment which has many database that gets affected it's good to treat them as a transaction. Global transactions span one or more transactional resources, and enlist them all in a single transaction. 
+- Prepare phase can be considered as a dry-run phase to check if the commit is allowed by all the system involved.
+
+***
+
 ## Disadvantages:
 - The transaction manager is a single point of failure. If it fails, then the services will never be able to resolve their transactions.
 - This protocol is a blocking protocol. The manager will block till it receives the messages from the services which would imply that the locks and resources held by it will not be released till it receives a reply.
@@ -30,3 +36,13 @@ Any transaction made has to go through a transaction manager. This manager ensur
 
 ## CAP Theorem:
 We know that web services cannot ensure - _consistency_, _availability_ and _partition tolerance_. They can, at most, support only two out of the three. ACID, as we know, provides consistency for partitioned databases. If we have to achieve availability instead, we can think of BASE (basically available, soft state, eventually consistent). This basically argues that it is better to have availability along with eventual consistency rather than compromising on availability on the whole. As previously discussed, we can implement an _event driven architecture_ to fulfill this purpose.
+
+## Implementations and Examples:
+- Atomikos:  [Link](https://www.atomikos.com)
+- Bitronix:  [Link](https://github.com/bitronix/btm)
+- JTA Standalone Transaction Manager: [Link](http://simplejta.sourceforge.net)
+
+## Other References:
+- [Configuring Spring and JTA without full java IDE](https://spring.io/blog/2011/08/15/configuring-spring-and-jta-without-full-java-ee/)
+- [Base: An Acid Alternative](http://queue.acm.org/detail.cfm?id=1394128)
+- [Transaction Managers](http://dorel.vaida.co/2006/10/open-source-jta-transaction-managers.html)
