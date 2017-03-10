@@ -22,8 +22,8 @@ Any transaction made has to go through a transaction manager. This manager ensur
 ***
 
 ## Advantages:
-- In an environment which has many database that gets affected it's good to treat them as a transaction. Global transactions span one or more transactional resources, and enlist them all in a single transaction. 
-- Prepare phase can be considered as a dry-run phase to check if the commit is allowed by all the system involved.
+- In an environment which has many databases that get affected. It is good to treat them as transactions. Global transactions span on one or more transactional resources, and enlist them all in a single transaction. 
+- Prepare phase can be considered as a dry-run phase to check if the commit is allowed by all the components involved in the system.
 
 ***
 
